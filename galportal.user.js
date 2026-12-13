@@ -2,7 +2,7 @@
 // @name               GalPortal
 // @name:zh-CN         GalPortal · Galgame 跨站传送门（互跳·补丁·直下）
 // @namespace          https://github.com/Nonexistentx/galportal
-// @version            1.0.0
+// @version            1.0.1
 // @description        Cross-site portal for 2DFan, KunGal & TouchGal: instant jump, official direct download via Aria2 / Motrix RPC, and aggregated patches.
 // @description:zh-CN  打通 2DFan / KunGal / TouchGal 三站互跳，一站式解析官方本体直链（支持 Aria2 / Motrix RPC 推送）与聚合两家汉化补丁。
 // @author             Nonexistentx & Gemini
@@ -161,6 +161,7 @@
                 else if (k === 'dataset') Object.assign(el.dataset, v);
                 else if (k === 'style' && typeof v === 'object') Object.assign(el.style, v);
                 else if (k.startsWith('on') && typeof v === 'function') el.addEventListener(k.slice(2).toLowerCase(), v);
+                else if (k === 'title' && SITE === 'vndb') el.setAttribute('aria-label', String(v));
                 else if (k in el && typeof v === 'boolean') el[k] = v;
                 else el.setAttribute(k, String(v));
             }
@@ -1805,7 +1806,7 @@
                 headers: {
                     'Content-Type': 'application/json',
                     Accept: 'application/json',
-                    'User-Agent': 'Nonexistentx/GalPortal/1.0.0'
+                    'User-Agent': 'Nonexistentx/GalPortal/1.0.1'
                 },
                 data: JSON.stringify({ keyword: kw, filter: { type: [4] } })
             });
@@ -3665,7 +3666,7 @@
 
         const card = h('div', { className: 'gp-md-card', onClick: e => e.stopPropagation() },
             h('div', { className: 'gp-md-hd' },
-                h('h3', { className: 'gp-md-title', text: 'GalPortal 设置（v1.0.0）' }),
+                h('h3', { className: 'gp-md-title', text: 'GalPortal 设置（v1.0.1）' }),
                 h('button', { type: 'button', className: 'gp-md-close', text: '×', title: '关闭 (Esc)', onClick: closeModal })
             ),
             h('div', { className: 'gp-md-sec' },
@@ -3737,7 +3738,12 @@
         if (el.dataset.gpCopyBound) return;
         el.dataset.gpCopyBound = '1';
         el.classList.add('gp-copyable');
-        if (!el.title) el.title = '悬停选中，点击复制标题';
+        // VNDB 及第三方 VNDB 标题脚本会将 h1/a 的 title 属性直接渲染到正文，VNDB 下改用 aria-label 避免污染标题
+        if (SITE === 'vndb') {
+            if (!el.getAttribute('aria-label')) el.setAttribute('aria-label', '悬停选中，点击复制标题');
+        } else if (!el.title) {
+            el.title = '悬停选中，点击复制标题';
+        }
 
         el.addEventListener('mouseenter', () => {
             const sel = getSelection();
@@ -4303,8 +4309,9 @@
         const cell = document.querySelector('.titles .title td:last-child');
         const cellLine = readFirstTextLine(cell) || cell?.textContent.trim() || '';
         const h1Text = h1.textContent.trim();
-        const raw = jaSpan || (KANA_RE.test(altH2) ? altH2 : '') || cellLine || h1Text;
-        const aliasSet = new Set([h1Text, altH2, cellLine]);
+        const h1OrigTitle = (h1.getAttribute('title') || '').trim();
+        const raw = jaSpan || (KANA_RE.test(altH2) ? altH2 : '') || (KANA_RE.test(h1OrigTitle) ? h1OrigTitle : '') || cellLine || h1Text;
+        const aliasSet = new Set([h1Text, h1OrigTitle, altH2, cellLine]);
         for (const sp of document.querySelectorAll('.titles span[lang^="zh"], .titles span[lang="ja"], .titles span[lang="ja-Latn"]')) {
             const t = sp.textContent.trim();
             if (t.length >= 2) aliasSet.add(t);
