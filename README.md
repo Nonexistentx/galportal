@@ -29,7 +29,7 @@
 ## 快速安装
 
 1. 安装浏览器扩展 [Tampermonkey](https://www.tampermonkey.net/) 或 [Violentmonkey](https://violentmonkey.github.io/)。
-2. 点击安装脚本：[galgame-jump.user.js（Raw 直装）](https://raw.githubusercontent.com/Nonexistentx/galgame-jump/main/galgame-jump.user.js)。
+2. 点击安装脚本：[galportal.user.js（Raw 直装）](https://raw.githubusercontent.com/Nonexistentx/galportal/main/galportal.user.js)。
 3. 打开 2DFan、KunGal 或 TouchGal 任意作品页即可开始使用；需要进阶配置时点击工具栏右侧的 **`⚙`** 图标即可。
 
 ---

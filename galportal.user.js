@@ -1,13 +1,13 @@
 // ==UserScript==
 // @name               GalPortal
 // @name:zh-CN         GalPortal · Galgame 跨站传送门（互跳·补丁·直下）
-// @namespace          https://github.com/Nonexistentx/galgame-jump
+// @namespace          https://github.com/Nonexistentx/galportal
 // @version            1.0.0
 // @description        Cross-site portal for 2DFan, KunGal & TouchGal: instant jump, official direct download via Aria2 / Motrix RPC, and aggregated patches.
 // @description:zh-CN  打通 2DFan / KunGal / TouchGal 三站互跳，一站式解析官方本体直链（支持 Aria2 / Motrix RPC 推送）与聚合两家汉化补丁。
 // @author             Nonexistentx & Gemini
-// @homepageURL        https://github.com/Nonexistentx/galgame-jump
-// @supportURL         https://github.com/Nonexistentx/galgame-jump/issues
+// @homepageURL        https://github.com/Nonexistentx/galportal
+// @supportURL         https://github.com/Nonexistentx/galportal/issues
 // @match              https://vndb.org/v*
 // @match              https://2dfan.com/*
 // @match              https://*.2dfan.com/*
